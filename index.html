@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TTS 리더</title>
+<meta name="description" content="TTS Studio 에서 내보낸 음성·싱크 대본을 폰에서 듣고 읽는 리더기">
+<link rel="stylesheet" href="reader.css">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3b6cf6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+<header class="top">
+  <button id="btnBack" class="ico hidden" aria-label="뒤로">‹</button>
+  <div class="ttl"><div id="title">TTS 리더</div><div id="sub" class="sub"></div></div>
+  <button id="btnFont" class="ico" aria-label="글자 크기">Aa</button>
+</header>
+
+<div id="fontPop" class="pop hidden">
+  <span>글자 크기</span>
+  <button class="btn" data-font="-1">A−</button>
+  <span id="fontVal">20</span>
+  <button class="btn" data-font="1">A+</button>
+</div>
+
+<main class="wrap">
+  <!-- 홈: 프로젝트 목록 -->
+  <section id="vHome" class="view">
+    <div class="import">
+      <div class="imp-title">가져오기</div>
+      <div class="imp-btns">
+        <label class="btn primary">🗜 압축 파일 (.zip)<input type="file" id="inZip" accept=".zip,application/zip,application/x-zip-compressed" multiple hidden></label>
+        <label class="btn">📁 폴더<input type="file" id="inDir" webkitdirectory multiple hidden></label>
+        <label class="btn">📄 파일 여러 개<input type="file" id="inFiles" multiple hidden></label>
+      </div>
+      <p class="hint">PC의 TTS Studio에서 폴더를 우클릭해 <b>📱 모바일 리더기로 내보내기</b>로 만든 파일을 여세요.
+        폴더 선택이 안 되는 폰은 <b>파일 여러 개</b>로 그 폴더 안의 파일을 전부 고르면 됩니다.</p>
+    </div>
+    <div id="busy" class="busy hidden"><span class="spin">⏳</span> <span id="busyMsg"></span></div>
+    <div id="projects" class="list"></div>
+    <p id="storage" class="hint center"></p>
+  </section>
+
+  <!-- 프로젝트: 폴더 탐색 -->
+  <section id="vLib" class="view hidden">
+    <div id="crumb" class="crumb"></div>
+    <div id="items" class="list"></div>
+  </section>
+
+  <!-- 블럭 읽기 -->
+  <section id="vRead" class="view hidden">
+    <div id="rCrumb" class="crumb"></div>
+    <h2 id="rName" class="rname"></h2>
+    <div id="script" class="script"></div>
+    <div id="rInfo" class="hint"></div>
+  </section>
+</main>
+
+<footer id="player" class="player hidden">
+  <div id="pBar" class="bar"><div id="pFill" class="fill"></div><div id="pKnob" class="knob"></div></div>
+  <div class="prow">
+    <span id="pTime" class="time">0:00</span>
+    <button id="pPrevB" class="ico" aria-label="이전 블럭">⏮</button>
+    <button id="pBack" class="ico" aria-label="이전 단어">⟲</button>
+    <button id="pPlay" class="play" aria-label="재생">▶</button>
+    <button id="pFwd" class="ico" aria-label="다음 단어">⟳</button>
+    <button id="pNextB" class="ico" aria-label="다음 블럭">⏭</button>
+    <span id="pDur" class="time r">0:00</span>
+  </div>
+  <div class="prow opts">
+    <select id="pRate" aria-label="재생 속도">
+      <option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option>
+      <option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+    </select>
+    <label class="chk"><input type="checkbox" id="pLoop"> 반복</label>
+    <label class="chk"><input type="checkbox" id="pCont"> 연속 재생</label>
+  </div>
+  <audio id="audio" preload="auto"></audio>
+</footer>
+
+<div id="toast" class="toast hidden"></div>
+<script src="reader.js"></script>
+</body>
+</html>

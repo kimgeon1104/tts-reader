@@ -1,0 +1,21 @@
+{
+  "name": "TTS 리더",
+  "short_name": "TTS 리더",
+  "description": "TTS Studio 에서 내보낸 음성과 싱크 대본을 듣고 읽는 리더기",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#3b6cf6",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "share_target": {
+    "action": "./share-target",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": { "files": [{ "name": "files", "accept": [".zip", "application/zip", "application/x-zip-compressed", "application/octet-stream"] }] }
+  }
+}
