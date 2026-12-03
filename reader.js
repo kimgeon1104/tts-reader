@@ -1,4 +1,4 @@
-/* TTS 리더 — TTS Studio 에서 내보낸 음성·싱크 대본을 폰에서 듣고 읽는 읽기 전용 앱.
+/* Abletts 리더 — Abletts에서 내보낸 음성·싱크 대본을 폰에서 듣고 읽는 읽기 전용 앱.
    서버 없이 동작: 가져온 파일은 이 기기의 IndexedDB 에만 저장된다. */
 "use strict";
 const $ = (s, el = document) => el.querySelector(s);
@@ -142,7 +142,7 @@ async function importFiles(files) {
     } else if (entries.some((e) => /\.ttsb$/i.test(e.path))) {
       made += await importTtsb(entries, files);
     } else {
-      throw new Error(`${MANIFEST} 또는 .ttsb 파일이 없습니다. TTS Studio 의 '모바일 리더기로 내보내기'로 만든 파일을 고르세요.`);
+      throw new Error(`${MANIFEST} 또는 .ttsb 파일이 없습니다. Abletts의 '모바일 리더기로 내보내기'로 만든 파일을 고르세요.`);
     }
     if (made) toast(`프로젝트 ${made}개를 가져왔습니다`);
   } catch (err) {
@@ -197,7 +197,7 @@ async function importPack(m, entries) {
   return 1;
 }
 
-/* TTS Studio 라이브러리 폴더(.ttsb 블럭)를 그대로 가져오기 */
+/* Abletts(데스크톱) 라이브러리 폴더(.ttsb 블럭)를 그대로 가져오기 */
 async function importTtsb(entries, files) {
   const tts = entries.filter((e) => /\.ttsb$/i.test(e.path));
   const parts = tts.map((e) => e.path.split("/"));
@@ -295,7 +295,7 @@ function setHeader(title, sub, back) {
   $("#sub").textContent = sub || "";
   $("#btnBack").classList.toggle("hidden", !back);
   $("#btnBack").onclick = back || null;
-  document.title = title === "TTS 리더" ? title : `${title} · TTS 리더`;
+  document.title = title === "Abletts 리더" ? title : `${title} · Abletts 리더`;
 }
 
 function crumbOf(fid, el, linkLast) {
@@ -314,7 +314,7 @@ async function showHome() {
   document.body.classList.remove("in-project");
   cur = null; stop(); $("#player").classList.add("hidden"); document.body.classList.remove("playing");
   $("#vHome").classList.remove("hidden"); $("#vLib").classList.add("hidden"); $("#vRead").classList.add("hidden");
-  setHeader("TTS 리더", "", null);
+  setHeader("Abletts 리더", "", null);
   await renderHome();
 }
 async function renderHome() {
@@ -588,7 +588,7 @@ document.addEventListener("drop", async (e) => {
   importFiles(out);
 });
 
-/* ================= 공유하기로 받은 파일 (안드로이드: 카톡·파일 앱 → 공유 → TTS 리더) ================= */
+/* ================= 공유하기로 받은 파일 (안드로이드: 카톡·파일 앱 → 공유 → Abletts 리더) ================= */
 async function takeShared() {
   if (!new URLSearchParams(location.search).has("share") || !("caches" in window)) return;
   history.replaceState(null, "", location.pathname + location.hash);

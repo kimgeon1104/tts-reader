@@ -1,5 +1,5 @@
 /* 오프라인 동작: 앱 화면 파일을 캐시해 두고, 온라인이면 항상 최신으로 갱신(network-first). */
-const CACHE = "tts-reader-v1";
+const CACHE = "tts-reader-v2";   // 이름이 바뀌면 올려서 설치된 앱도 새 화면을 받게
 const SHELL = ["./", "index.html", "reader.css", "reader.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {

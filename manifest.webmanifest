@@ -1,7 +1,7 @@
 {
-  "name": "TTS 리더",
-  "short_name": "TTS 리더",
-  "description": "TTS Studio 에서 내보낸 음성과 싱크 대본을 듣고 읽는 리더기",
+  "name": "Abletts 리더",
+  "short_name": "Abletts",
+  "description": "Abletts에서 내보낸 음성과 싱크 대본을 듣고 읽는 리더기",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
